@@ -72,6 +72,9 @@ figforge presets
 | `nature` | 89.0 mm / 183.0 mm | Sans-serif (7.0pt / 6.5pt ticks) | 600 | Okabe-Ito (colorblind-safe) | `a, b, c` |
 | `neurips` | 68.0 mm / 139.7 mm | Sans-serif (9.0pt / 8.0pt ticks) | 600 | High-contrast ML palette | `a, b, c` |
 | `ieee` | 88.9 mm / 181.9 mm | Serif (8.0pt / 7.5pt ticks) | 600 | Print & grayscale-safe | `A, B, C` |
+| `acl` | 77.0 mm / 160.0 mm | Sans-serif (8.0pt / 7.5pt ticks) | 600 | High-contrast ML palette | `a, b, c` |
+| `cvpr` | 82.5 mm / 174.0 mm | Sans-serif (8.5pt / 7.5pt ticks) | 600 | High-contrast ML palette | `a, b, c` |
+| `cell` | 85.0 mm / 174.0 mm | Sans-serif (7.0pt / 6.5pt ticks) | 600 | Okabe-Ito (colorblind-safe) | `A, B, C` |
 
 ---
 
@@ -88,8 +91,7 @@ Commit both alongside your paper's code so reviewers and collaborators can regen
 ## Roadmap & Lab Support
 
 - [x] **v0.1**: Auto profiler (`line`/`bar`/`box`/`scatter`) + `nature` / `neurips` / `ieee` presets + `panel` stitching + compliance lint + `.fig.yaml`/`.fig.py` export
-- [ ] **v0.2**: Additional presets (`cell`, `science`, `acl`, `cvpr`, `icml`) + Parquet support
-- [ ] **v0.3**: Batch re-render an entire LaTeX paper's figures from a single `figforge.toml` manifest
+- [x] **v0.2**: Additional presets (`acl`, `cvpr`, `cell`) + `figforge batch <manifest.yaml>` multi-figure paper re-rendering
 - [ ] **Pro / Lab Edition (Planned)**: Custom lab brand themes + Beamer / Reveal.js slide deck export
 
 If `figforge` saved your camera-ready week:

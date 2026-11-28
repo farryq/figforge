@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Literal, Optional
 
+import yaml
 import typer
 from rich.console import Console
 from rich.table import Table
@@ -166,6 +167,52 @@ def demo(
     console.print(f"[green]✓[/green] Demo data:   {csv_p}")
     console.print(f"[yellow]•[/yellow] Before plot: {before_p}")
     console.print(f"[green]★[/green] After plot:  {after_p} ({preset.id}, {preset.dpi} DPI)")
+
+
+@app.command()
+def batch(
+    manifest: Path = typer.Argument(..., help="YAML manifest describing multiple figures to render."),
+    default_style: str = typer.Option("nature", "--style", "-s", help="Default preset if not specified per figure"),
+) -> None:
+    """Batch-render all figures for a paper from a single YAML manifest."""
+    if not manifest.exists():
+        console.print(f"[red]Manifest not found:[/red] {manifest}")
+        raise typer.Exit(code=1)
+
+    spec = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
+    figures = spec.get("figures", [])
+    if not figures:
+        console.print("[yellow]No figures listed under 'figures:' in manifest.[/yellow]")
+        raise typer.Exit(code=1)
+
+    base_dir = manifest.parent
+    for idx, item in enumerate(figures, start=1):
+        data_path = (base_dir / item["data"]).resolve() if not Path(item["data"]).is_absolute() else Path(item["data"])
+        out_path = (base_dir / item["output"]).resolve() if not Path(item["output"]).is_absolute() else Path(item["output"])
+        preset = get_preset(item.get("style", default_style))
+        layout = item.get("layout", "single")
+        rows = load_table(data_path)
+        profile = profile_data(
+            rows,
+            str(data_path),
+            x=item.get("x"),
+            y=item.get("y"),
+            group=item.get("group"),
+            error=item.get("error"),
+            kind=item.get("kind"),
+        )
+        render_figure(
+            rows=rows,
+            profile=profile,
+            preset=preset,
+            output_path=out_path,
+            layout=layout,
+            error_mode=item.get("error_mode", "std"),
+            title=item.get("title"),
+            xlabel=item.get("xlabel"),
+            ylabel=item.get("ylabel"),
+        )
+        console.print(f"[green]✓[/green] [{idx}/{len(figures)}] Forged [bold]{out_path}[/bold] ({preset.id})")
 
 
 @app.command()

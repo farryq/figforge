@@ -46,7 +46,7 @@ def _write_bar_csv(path: Path) -> Path:
 
 
 def test_presets_dimensions_and_rcparams():
-    assert set(PRESETS.keys()) == {"nature", "neurips", "ieee"}
+    assert set(PRESETS.keys()) == {"nature", "neurips", "ieee", "acl", "cvpr", "cell"}
     nature = get_preset("nature")
     w_single, _ = nature.figsize_inches("single")
     w_double, _ = nature.figsize_inches("double")
@@ -172,3 +172,25 @@ def test_cli_plot_presets_and_demo(tmp_path: Path):
     assert res_demo.exit_code == 0
     assert (demo_dir / "before_default_matplotlib.png").exists()
     assert (demo_dir / "after_figforge_nature.png").exists()
+
+
+def test_batch_manifest_renders_multiple_figures(tmp_path: Path):
+    c1 = _write_curve_csv(tmp_path / "curve.csv")
+    c2 = _write_bar_csv(tmp_path / "bar.csv")
+    manifest = tmp_path / "figures.yaml"
+    manifest.write_text(
+        "figures:\n"
+        f"  - data: {c1.name}\n"
+        "    output: out/fig_acl.pdf\n"
+        "    style: acl\n"
+        "    title: ACL Curve\n"
+        f"  - data: {c2.name}\n"
+        "    output: out/fig_cvpr.svg\n"
+        "    style: cvpr\n"
+        "    layout: double\n",
+        encoding="utf-8",
+    )
+    res = runner.invoke(app, ["batch", str(manifest)])
+    assert res.exit_code == 0
+    assert (tmp_path / "out" / "fig_acl.pdf").exists()
+    assert (tmp_path / "out" / "fig_cvpr.svg").exists()
