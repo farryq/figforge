@@ -1,0 +1,19 @@
+epoch,method,accuracy,std
+1,Baseline,62.4,2.1
+2,Baseline,68.9,1.9
+3,Baseline,73.1,1.7
+4,Baseline,76.2,1.6
+5,Baseline,77.8,1.5
+6,Baseline,78.5,1.4
+1,LoRA-v2,66.1,1.8
+2,LoRA-v2,74.3,1.5
+3,LoRA-v2,79.8,1.3
+4,LoRA-v2,83.2,1.1
+5,LoRA-v2,85.0,1.0
+6,LoRA-v2,85.9,0.9
+1,Ours (Sparse),69.5,1.4
+2,Ours (Sparse),78.4,1.2
+3,Ours (Sparse),84.6,1.0
+4,Ours (Sparse),88.3,0.9
+5,Ours (Sparse),90.4,0.8
+6,Ours (Sparse),91.7,0.7
