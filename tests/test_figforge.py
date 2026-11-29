@@ -46,7 +46,7 @@ def _write_bar_csv(path: Path) -> Path:
 
 
 def test_presets_dimensions_and_rcparams():
-    assert set(PRESETS.keys()) == {"nature", "neurips", "ieee", "acl", "cvpr", "cell"}
+    assert set(PRESETS.keys()) == {"nature", "neurips", "ieee", "acl", "cvpr", "cell", "science", "icml"}
     nature = get_preset("nature")
     w_single, _ = nature.figsize_inches("single")
     w_double, _ = nature.figsize_inches("double")

@@ -4,6 +4,7 @@
 
 **Turn messy experiment CSVs into Nature / NeurIPS / IEEE-ready publication figures in one command — no plotting code, no style tweaking, 100% reproducible.**
 
+[![CI](https://github.com/farryq/figforge/actions/workflows/ci.yml/badge.svg)](https://github.com/farryq/figforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python >= 3.11](https://img.shields.io/badge/Python-%3E%3D3.11-3776AB?logo=python&logoColor=white)](https://python.org)
 [![100% Local](https://img.shields.io/badge/Privacy-100%25%20Local%20%C2%B7%20Zero%20Cloud-16a34a)](#reproducibility)
@@ -75,6 +76,8 @@ figforge presets
 | `acl` | 77.0 mm / 160.0 mm | Sans-serif (8.0pt / 7.5pt ticks) | 600 | High-contrast ML palette | `a, b, c` |
 | `cvpr` | 82.5 mm / 174.0 mm | Sans-serif (8.5pt / 7.5pt ticks) | 600 | High-contrast ML palette | `a, b, c` |
 | `cell` | 85.0 mm / 174.0 mm | Sans-serif (7.0pt / 6.5pt ticks) | 600 | Okabe-Ito (colorblind-safe) | `A, B, C` |
+| `science` | 55.0 mm / 120.0 mm | Sans-serif (7.0pt / 6.0pt ticks) | 600 | Okabe-Ito (colorblind-safe) | `A, B, C` |
+| `icml` | 82.5 mm / 171.0 mm | Sans-serif (8.5pt / 7.5pt ticks) | 600 | High-contrast ML palette | `a, b, c` |
 
 ---
 
