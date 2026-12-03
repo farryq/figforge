@@ -28,6 +28,7 @@ class JournalPreset(BaseModel):
     despine_top_right: bool = True
     panel_label_case: Literal["lower", "upper"] = "lower"
     min_font_pt: float = 6.0
+    dark_mode: bool = False
     preferred_formats: list[str] = Field(default_factory=lambda: ["pdf", "svg", "eps"])
 
     def figsize_inches(self, layout: Literal["single", "double"] = "single") -> tuple[float, float]:
@@ -37,7 +38,7 @@ class JournalPreset(BaseModel):
         return (round(width_in, 4), round(height_in, 4))
 
     def to_rcparams(self) -> dict[str, object]:
-        return {
+        params: dict[str, object] = {
             "font.family": self.font_family,
             "font.size": self.base_font_pt,
             "axes.titlesize": self.title_font_pt,
@@ -65,6 +66,21 @@ class JournalPreset(BaseModel):
             "grid.linewidth": 0.5,
             "grid.linestyle": "--",
         }
+        if self.dark_mode:
+            params.update(
+                {
+                    "figure.facecolor": "#0B1020",
+                    "axes.facecolor": "#111827",
+                    "savefig.facecolor": "#0B1020",
+                    "text.color": "#F3F4F6",
+                    "axes.labelcolor": "#E5E7EB",
+                    "axes.edgecolor": "#4B5563",
+                    "xtick.color": "#D1D5DB",
+                    "ytick.color": "#D1D5DB",
+                    "grid.color": "#374151",
+                }
+            )
+        return params
 
 
 # Okabe-Ito colorblind-safe palette (Nature / Science gold standard)
@@ -268,6 +284,29 @@ PRESETS: dict[str, JournalPreset] = {
         despine_top_right=True,
         panel_label_case="lower",
         min_font_pt=7.0,
+    ),
+    "dark-slides": JournalPreset(
+        id="dark-slides",
+        display_name="Dark Presentation Slides (16:9 Talk / Defense Deck, 11pt)",
+        single_col_mm=160.0,
+        double_col_mm=254.0,
+        aspect_ratio=0.58,
+        font_family="DejaVu Sans",
+        base_font_pt=11.0,
+        title_font_pt=13.0,
+        tick_font_pt=10.0,
+        legend_font_pt=10.0,
+        line_width=2.0,
+        axis_line_width=1.0,
+        marker_size=6.0,
+        dpi=300,
+        palette=["#38BDF8", "#F97316", "#34D399", "#C084FC", "#FACC15", "#FB7185", "#94A3B8"],
+        grid=True,
+        despine_top_right=True,
+        panel_label_case="upper",
+        min_font_pt=9.0,
+        dark_mode=True,
+        preferred_formats=["png", "svg", "pdf"],
     ),
 }
 
