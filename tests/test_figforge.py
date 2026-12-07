@@ -46,7 +46,7 @@ def _write_bar_csv(path: Path) -> Path:
 
 
 def test_presets_dimensions_and_rcparams():
-    assert set(PRESETS.keys()) == {"nature", "neurips", "ieee", "acl", "cvpr", "cell", "science", "icml", "dark-slides"}
+    assert set(PRESETS.keys()) == {"nature", "neurips", "ieee", "acl", "cvpr", "cell", "science", "icml", "dark-slides", "iclr", "pnas", "lancet"}
     dark = get_preset("dark-slides")
     assert dark.dark_mode is True
     assert dark.to_rcparams()["figure.facecolor"] == "#0B1020"

@@ -19,4 +19,4 @@ __all__ = [
     "render_figure",
     "render_panel",
 ]
-__version__ = "0.3.0"
+__version__ = "0.4.0"
